@@ -1,0 +1,47 @@
+---
+layout: default
+title: "White-Label Clients and What They Get"
+description: "White-label marketing work by Luke Davies: technical SEO, brand design and sales playbooks delivered under the client's own name."
+# EDIT ME: replace with your real white-label clients (keep them anonymous).
+clients:
+  - { alias: "Client A", sector: "Add sector", gets: ["Technical SEO", "Brand design"] }
+  - { alias: "Client B", sector: "Add sector", gets: ["Sales playbook"] }
+  - { alias: "Client C", sector: "Add sector", gets: ["Technical SEO", "Brand design", "Sales playbook"] }
+---
+<section class="hero hero--page">
+  <div class="wrap">
+    <p class="eyebrow">White label</p>
+    <h1>Their name on the work. <mark>My playbooks</mark> behind it.</h1>
+    <p class="lead">Some clients can't be named, because the work goes out under their own brand. Here is what they get from me instead.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What clients get</h2>
+    <div class="grid grid--3">
+      <article class="card reveal"><span class="num">01</span><h3>Technical SEO work</h3>
+        <ul class="ticks"><li>Site audit and fix list</li><li>Architecture and internal linking</li><li>Speed, indexing and schema</li><li>Keyword and page map</li></ul></article>
+      <article class="card reveal"><span class="num">02</span><h3>Brand design</h3>
+        <ul class="ticks"><li>Positioning and message</li><li>Visual identity and type</li><li>Voice and copy guidelines</li><li>Site and page design</li></ul></article>
+      <article class="card reveal"><span class="num">03</span><h3>Sales playbook</h3>
+        <ul class="ticks"><li>Ideal customer and target list</li><li>Outreach sequences and scripts</li><li>Call structure and objections</li><li>Pipeline stages and follow-up</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section band band--ink">
+  <div class="wrap">
+    <h2>Current white-label clients</h2>
+    <div class="grid grid--3">
+      {% for c in page.clients %}
+      <article class="card reveal">
+        <span class="tag">{{ c.sector }}</span>
+        <h3>{{ c.alias }}</h3>
+        <p>{% for g in c.gets %}<span class="tag tag--solid">{{ g }}</span> {% endfor %}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="note">Names are withheld by agreement. References are available on request.</p>
+  </div>
+</section>
