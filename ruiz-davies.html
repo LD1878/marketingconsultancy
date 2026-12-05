@@ -1,0 +1,50 @@
+---
+layout: default
+title: "Web Development Work: Ruiz & Davies"
+description: "Websites built by Luke Davies through Ruiz & Davies, a consulting, web development and marketing studio. Real estate, health, legal, construction and more."
+sites:
+  - { name: "Yeselia & Co.", sector: "Luxury real estate", url: "https://yeselia.com/" }
+  - { name: "Good Vibes Apartments", sector: "Vacation rentals", url: "https://goodvibesapartments.com/" }
+  - { name: "JUROSpain", sector: "Immigration and relocation", url: "https://jurospain.com/" }
+  - { name: "Konstru", sector: "Luxury construction", url: "https://konstru.es/" }
+  - { name: "Quitiweb", sector: "Web studio", url: "https://quitiweb.com/" }
+  - { name: "Ana Ruiz Romero", sector: "Personal site", url: "https://anaruizromero.es/" }
+  - { name: "TOC Málaga", sector: "Health and wellbeing", url: "https://tocmalaga.com/" }
+  - { name: "Lexa & amigos", sector: "Animal-assisted therapy", url: "https://terapiasconperros.es/" }
+  - { name: "Psyten", sector: "Creative experience", url: "https://psyten.es/" }
+---
+<section class="hero hero--page">
+  <div class="wrap">
+    <p class="eyebrow">Web development</p>
+    <h1>Ruiz &amp; Davies: where the <mark>builds</mark> live.</h1>
+    <p class="lead">Ruiz &amp; Davies is the studio I build through: consulting, web development and digital marketing. Fast sites, clean code and SEO from the first commit. Every site below is live, so click through and judge for yourself.</p>
+    <a class="btn btn--ghost" href="https://ruizdavies.com/en/" rel="noopener">Visit ruizdavies.com ↗</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{{ page.sites | size }} sites built</h2>
+    <div class="grid grid--3">
+      {% for s in page.sites %}
+      <a class="card card--link reveal" href="{{ s.url }}" rel="noopener">
+        <span class="tag">{{ s.sector }}</span>
+        <h3>{{ s.name }}</h3>
+        <span class="go">{{ s.url | remove: "https://" | remove: "/" }} ↗</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="note">Want the thinking behind one of them? Read the <a href="{{ '/case-studies/jurospain/' | relative_url }}">JUROSpain case study</a>.</p>
+  </div>
+</section>
+
+<section class="section band band--ink">
+  <div class="wrap">
+    <h2>How every build is done</h2>
+    <div class="grid grid--3">
+      <article class="card reveal"><span class="num">01</span><h3>Fast by default</h3><p>Lightweight pages that load quickly on a phone, because speed is a ranking and a sales factor.</p></article>
+      <article class="card reveal"><span class="num">02</span><h3>SEO in the structure</h3><p>Page architecture, metadata and schema planned before design starts.</p></article>
+      <article class="card reveal"><span class="num">03</span><h3>Built to convert</h3><p>Each page has one job and one clear next step.</p></article>
+    </div>
+  </div>
+</section>
