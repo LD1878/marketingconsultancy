@@ -5,6 +5,7 @@ description: "Websites built by Luke Davies through Ruiz & Davies, a consulting,
 sites:
   - { name: "Yeselia & Co.", sector: "Luxury real estate", url: "https://yeselia.com/" }
   - { name: "Good Vibes Apartments", sector: "Vacation rentals", url: "https://goodvibesapartments.com/" }
+  - { name: "JUROSpain", sector: "Immigration and relocation", url: "https://jurospain.com/" }
   - { name: "Konstru", sector: "Luxury construction", url: "https://konstru.es/" }
   - { name: "Quitiweb", sector: "Web studio", url: "https://quitiweb.com/" }
   - { name: "Ana Ruiz Romero", sector: "Personal site", url: "https://anaruizromero.es/" }
@@ -12,60 +13,146 @@ sites:
   - { name: "Lexa & amigos", sector: "Animal-assisted therapy", url: "https://terapiasconperros.es/" }
   - { name: "Psyten", sector: "Creative experience", url: "https://psyten.es/" }
 ---
-<section class="hero hero--page">
-  <div class="wrap">
-    <p class="eyebrow">Web development</p>
-    <h1>Ruiz &amp; Davies: where the <mark>builds</mark> live.</h1>
-    <p class="lead">Ruiz &amp; Davies is the studio I build through: consulting, web development and digital marketing. Fast sites, clean code and SEO from the first commit.</p>
-    <a class="btn btn--ghost" href="https://ruizdavies.com/en/" rel="noopener">Visit ruizdavies.com ↗</a>
-  </div>
-</section>
+<style>
+  .rd92{--grey:#C0C0C0;--shade:#808080;--navy:#000080;--teal:#008080;
+    background:var(--teal);color:#000;border-bottom:2px solid #14110F;
+    font-family:"MS Sans Serif",Tahoma,Geneva,Verdana,sans-serif;font-weight:400;
+    font-size:15px;line-height:1.45;letter-spacing:0}
+  .rd92 h1,.rd92 h2,.rd92 h3{font-family:inherit;text-transform:none;letter-spacing:0;line-height:1.2;margin:0 0 .5em}
+  .rd92 h1{font-size:1.5rem}
+  .rd92 h2{font-size:1.15rem}
+  .rd92 p{margin:0 0 .8em}
 
-<section class="section">
-  <div class="wrap">
-    <p class="eyebrow">Featured build</p>
-    <article class="feature reveal">
-      <div class="feature-mono" aria-hidden="true">J</div>
-      <div>
-        <span class="tag">Immigration and relocation</span>
-        <h2>JUROSpain</h2>
-        <p>A relocation company built on an SEO moat: a free NIE form generator, a cost calculator, a glossary and comparison pages.</p>
-        <div class="actions">
-          <a class="btn btn--dark" href="{{ '/case-studies/jurospain/' | relative_url }}">Read the case study →</a>
-          <a class="btn btn--ghost" href="https://jurospain.com/" rel="noopener">Visit the site ↗</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
+  /* Menu bar */
+  .rd92-menu{display:flex;align-items:center;gap:1.25rem;background:var(--grey);
+    border-bottom:2px solid #000;box-shadow:inset 0 2px #fff;padding:.35rem .75rem}
+  .rd92-menu strong{background:var(--navy);color:#fff;padding:0 .45rem;font-weight:700}
+  .rd92-menu u{text-decoration-thickness:1px}
+  .rd92-menu .clock{margin-left:auto;padding:0 .5rem;border:2px solid;border-color:var(--shade) #fff #fff var(--shade)}
 
-<section class="section section--tight">
-  <div class="wrap">
-    <p class="eyebrow">All live. Click to visit.</p>
-    <h2>{{ page.sites | size }} more sites built</h2>
-    <div class="sites">
-      {% for s in page.sites %}
-      <a class="site reveal" href="{{ s.url }}" rel="noopener">
-        <div class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>{{ s.url | remove: "https://" | remove: "/" }}</b></div>
-        <div class="site-body">
-          <div class="mono" aria-hidden="true">{{ s.name | slice: 0 }}</div>
-          <h3>{{ s.name }}</h3>
-          <span class="tag">{{ s.sector }}</span>
-          <span class="go">Visit site ↗</span>
+  /* Desktop */
+  .rd92-desk{display:grid;grid-template-columns:1fr 1.7fr;gap:1.5rem;align-items:start;
+    max-width:1200px;margin:0 auto;padding:1.75rem 1.25rem 2.5rem}
+  .rd92-col{display:grid;gap:1.5rem}
+
+  /* Windows */
+  .win{background:var(--grey);border:2px solid;border-color:#fff #000 #000 #fff;
+    box-shadow:inset -2px -2px var(--shade),inset 2px 2px #dfdfdf,5px 5px 0 rgba(0,0,0,.35);padding:3px}
+  .win-title{display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    background:var(--navy);color:#fff;font-weight:700;padding:.25rem .4rem}
+  .win-title span:last-child{display:flex;gap:2px}
+  .win-title i{width:17px;height:15px;background:var(--grey);border:1px solid;border-color:#fff #000 #000 #fff}
+  .win-body{padding:1rem}
+  .win-white{background:#fff;border:2px solid;border-color:var(--shade) #fff #fff var(--shade)}
+  .win-status{display:flex;gap:4px;margin-top:3px}
+  .win-status span{flex:1;padding:.15rem .5rem;font-size:13px;border:1px solid;border-color:var(--shade) #fff #fff var(--shade)}
+
+  /* Icons */
+  .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:1.1rem .4rem}
+  .icon{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;
+    text-decoration:none;color:#000;padding:.4rem .2rem}
+  .icon b{display:grid;place-items:center;width:52px;height:52px;background:#FFFF00;border:2px solid #000;
+    box-shadow:3px 3px 0 #000;font:700 28px/1 "Courier New",Courier,monospace}
+  .icon:nth-child(4n+2) b{background:#00FFFF}
+  .icon:nth-child(4n+3) b{background:#FF00FF;color:#fff}
+  .icon:nth-child(4n) b{background:#00FF00}
+  .icon span{padding:0 .3rem;font-weight:700}
+  .icon small{font-size:12px;color:#404040}
+  .icon:hover b,.icon:focus-visible b{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000}
+  .icon:hover span,.icon:focus-visible span{background:var(--navy);color:#fff;outline:1px dotted #fff;outline-offset:-1px}
+  .icon:focus-visible{outline:none}
+
+  /* Buttons */
+  .rd92-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+  .btn92{display:inline-block;background:var(--grey);color:#000;text-decoration:none;padding:.4rem 1.1rem;
+    border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -1px -1px var(--shade)}
+  .btn92:hover{background:#d4d4d4}
+  .btn92:active{border-color:#000 #fff #fff #000;box-shadow:inset 1px 1px var(--shade)}
+  .btn92--default{outline:1px solid #000}
+
+  .rd92 ol{margin:0;padding-left:1.3rem}
+  .rd92 li{margin-bottom:.5rem}
+
+  @media (max-width:900px){
+    .rd92-desk{grid-template-columns:1fr}
+    .rd92-menu{gap:.9rem}
+  }
+</style>
+
+<div class="rd92">
+  <div class="rd92-menu" aria-hidden="true">
+    <strong>R&amp;D</strong><span><u>F</u>ile</span><span><u>W</u>indow</span><span><u>H</u>elp</span>
+    <span class="clock" id="rd-clock">--:--</span>
+  </div>
+
+  <div class="rd92-desk">
+    <div class="rd92-col">
+      <section class="win">
+        <div class="win-title"><span>Read Me</span><span aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body win-white">
+          <h1>Ruiz &amp; Davies: web development work</h1>
+          <p>Ruiz &amp; Davies is the studio I build through: consulting, web development and digital marketing.</p>
+          <p>Fast sites, clean code and SEO from the first commit. Every project in the window is live. Click an icon to open it.</p>
+          <div class="rd92-actions">
+            <a class="btn92 btn92--default" href="https://ruizdavies.com/en/" rel="noopener">Open ruizdavies.com</a>
+          </div>
         </div>
-      </a>
-      {% endfor %}
+      </section>
+
+      <section class="win">
+        <div class="win-title"><span>JUROSpain: case study</span><span aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body">
+          <h2>A company built on an SEO moat</h2>
+          <p>A free NIE form generator, a cost calculator, a glossary and comparison pages. See how the site was planned around search from day one.</p>
+          <div class="rd92-actions">
+            <a class="btn92 btn92--default" href="{{ '/case-studies/jurospain/' | relative_url }}">Read case study</a>
+            <a class="btn92" href="https://jurospain.com/" rel="noopener">Visit site</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="rd92-col">
+      <section class="win">
+        <div class="win-title"><span>Projects</span><span aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body win-white">
+          <h2 class="skip">Sites built</h2>
+          <div class="icons">
+            {% for s in page.sites %}
+            <a class="icon" href="{{ s.url }}" rel="noopener">
+              <b aria-hidden="true">{{ s.name | slice: 0 }}</b>
+              <span>{{ s.name }}</span>
+              <small>{{ s.sector }}</small>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="win-status"><span>{{ page.sites | size }} object(s)</span><span>All live</span></div>
+      </section>
+
+      <section class="win">
+        <div class="win-title"><span>How every build is done</span><span aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body">
+          <ol>
+            <li><strong>Fast by default.</strong> Lightweight pages that load quickly on a phone, because speed is a ranking and a sales factor.</li>
+            <li><strong>SEO in the structure.</strong> Page architecture, metadata and schema planned before design starts.</li>
+            <li><strong>Built to convert.</strong> Each page has one job and one clear next step.</li>
+          </ol>
+        </div>
+      </section>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section band band--ink">
-  <div class="wrap">
-    <h2>How every build is done</h2>
-    <div class="grid grid--3">
-      <article class="card"><span class="num">01</span><h3>Fast by default</h3><p>Lightweight pages that load quickly on a phone, because speed is a ranking and a sales factor.</p></article>
-      <article class="card"><span class="num">02</span><h3>SEO in the structure</h3><p>Page architecture, metadata and schema planned before design starts.</p></article>
-      <article class="card"><span class="num">03</span><h3>Built to convert</h3><p>Each page has one job and one clear next step.</p></article>
-    </div>
-  </div>
-</section>
+<script>
+  (function () {
+    var el = document.getElementById('rd-clock');
+    if (!el) return;
+    function tick() {
+      var d = new Date();
+      el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+</script>
