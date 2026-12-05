@@ -34,7 +34,7 @@ mark{background:var(--sun);color:inherit;padding:0 .12em;box-decoration-break:cl
 #menu a:not(.btn){text-decoration:none;text-transform:uppercase;font-weight:500;font-size:.95rem;letter-spacing:.08em;
   padding:.4rem 0;border-bottom:3px solid transparent;transition:border-color .15s}
 #menu a:not(.btn):hover,#menu a[aria-current]{border-color:var(--accent)}
-.nav-toggle{display:none;font:inherit;font-weight:600;text-transform:uppercase;background:none;
+.nav-toggle{display:none;font:inherit;font-weight:600;text-transform:uppercase;background:none;color:var(--ink);
   border:2px solid var(--ink);border-radius:8px;padding:.35rem .9rem;cursor:pointer}
 
 /* Buttons */
@@ -69,6 +69,7 @@ mark{background:var(--sun);color:inherit;padding:0 .12em;box-decoration-break:cl
 
 /* Sections */
 .section{padding:clamp(3rem,7vw,5.5rem) 0}
+.section--tight{padding-top:0}
 .strip{border-block:2px solid var(--ink);background:var(--sun);padding:1rem 0;text-align:center;
   text-transform:uppercase;letter-spacing:.06em;font-size:.95rem}
 .strip p{margin:0}
@@ -103,14 +104,21 @@ mark{background:var(--sun);color:inherit;padding:0 .12em;box-decoration-break:cl
 .ticks li,.crosses li{padding:.35rem 0 .35rem 1.8rem;position:relative}
 .ticks li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--accent)}
 .crosses li::before{content:"✕";position:absolute;left:0;font-weight:700;color:var(--muted)}
+.band--ink .ticks li::before{color:var(--sun)}
+.band--ink .card .ticks li::before{color:var(--accent)}
 .steps{list-style:none;counter-reset:s;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
 .steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:1rem}
 .steps li::before{content:"0" counter(s);font-weight:700;font-size:2.4rem;line-height:1;color:var(--accent)}
 .steps h3{margin-top:.4rem}
+
+/* Agenda and track record */
 .agenda{list-style:none;padding:0;margin:0}
 .agenda li{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid #4a443d}
 .agenda time{font-weight:700;font-size:1.6rem;line-height:1.1;color:var(--sun)}
+.agenda h3{margin-bottom:.3em}
 .agenda p{margin:0}
+.sector{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;
+  color:var(--sun);margin-bottom:.3rem}
 
 /* Pricing plans */
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
@@ -149,6 +157,32 @@ mark{background:var(--sun);color:inherit;padding:0 .12em;box-decoration-break:cl
 .chip input:checked + span{background:var(--accent)}
 .chip input:focus-visible + span{outline:3px solid var(--accent);outline-offset:3px}
 
+/* Ruiz & Davies page */
+.feature{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--sun);
+  border:2px solid var(--ink);border-radius:var(--r);padding:clamp(1.5rem,4vw,2.75rem);box-shadow:var(--shadow)}
+.feature h2{margin:.6rem 0 .3rem}
+.feature p{max-width:55ch;margin:0}
+.feature .btn--ghost:hover{background:var(--card)}
+.feature-mono,.mono{display:grid;place-items:center;font-weight:700;line-height:1;border:2px solid var(--ink);border-radius:12px}
+.feature-mono{width:8rem;height:8rem;font-size:5rem;background:var(--accent)}
+.sites{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2rem}
+.site{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:2px solid var(--ink);
+  border-radius:var(--r);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.site:hover{transform:translate(-4px,-4px);box-shadow:var(--shadow)}
+.site-bar{display:flex;align-items:center;gap:.35rem;background:var(--ink);color:var(--paper);
+  padding:.55rem .8rem;font-size:.78rem;letter-spacing:.06em}
+.site-bar i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
+.site-bar i:nth-child(2){background:var(--sun)}
+.site-bar i:nth-child(3){background:var(--paper)}
+.site-bar b{font-weight:400;margin-left:.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-body{display:flex;flex-direction:column;gap:.7rem;padding:1.25rem;flex:1}
+.mono{width:3.5rem;height:3.5rem;font-size:2rem;background:var(--sun)}
+.site:nth-child(3n+2) .mono{background:var(--accent)}
+.site:nth-child(3n) .mono{background:var(--ink);color:var(--paper)}
+.site h3{margin:0}
+.site .go{margin-top:auto;padding-top:.5rem}
+.site:hover .go{color:var(--accent)}
+
 /* Footer */
 .site-footer{background:var(--ink);color:var(--paper);padding:3rem 0 2rem}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
@@ -156,25 +190,28 @@ mark{background:var(--sun);color:inherit;padding:0 .12em;box-decoration-break:cl
 .footer-grid a:hover{color:var(--sun)}
 .site-footer .small{color:#b8b0a4}
 
-/* Motion */
+/* Motion: content is only hidden when the script is running */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
 .js .reveal.in{opacity:1;transform:none}
+.js .site.reveal.in:hover{transform:translate(-4px,-4px)}
+.js .card--link.reveal.in:hover{transform:translate(-4px,-4px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .btn,.card--link,.chip span{transition:none}
+  .btn,.card--link,.site,.chip span{transition:none}
 }
 
 /* Responsive */
 @media (max-width:900px){
-  .hero-grid,.two-col,.plans,.footer-grid{grid-template-columns:1fr}
-  .grid--3,.grid--4,.steps{grid-template-columns:1fr 1fr}
+  .hero-grid,.two-col,.plans,.footer-grid,.feature{grid-template-columns:1fr}
+  .grid--3,.grid--4,.steps,.sites{grid-template-columns:1fr 1fr}
+  .feature-mono{width:5rem;height:5rem;font-size:3rem}
   .nav-toggle{display:block}
   #menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;
     gap:.5rem;background:var(--paper);border-bottom:2px solid var(--ink);padding:1rem 1.25rem 1.5rem}
   #menu.open{display:flex}
 }
 @media (max-width:560px){
-  .grid--3,.grid--4,.steps,.stats{grid-template-columns:1fr}
+  .grid--3,.grid--4,.steps,.stats,.sites{grid-template-columns:1fr}
   .agenda li{grid-template-columns:4rem 1fr}
 }
