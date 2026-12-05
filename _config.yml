@@ -3,8 +3,8 @@ tagline: Growth marketer and founder building companies on SEO moats
 description: >-
   Luke Davies is a senior growth marketer and founder in Málaga who builds
   companies on SEO moats. Consultancy, technical SEO, brand design and sales playbooks.
-url: "https://YOUR-DOMAIN.com"   # no trailing slash
-baseurl: ""                      # "/repo-name" if not using a custom domain or user site
+url: "https://ld1878.github.io"
+baseurl: "/marketingconsultancy"
 lang: en
 permalink: pretty
 
@@ -22,7 +22,7 @@ stripe_link: "https://buy.stripe.com/REPLACE_ME"
 form_endpoint: "https://formspree.io/f/REPLACE_ME"
 email: "lodavies@protonmail.com"
 linkedin: "https://www.linkedin.com/in/luk3davies/"
-github_url: ""                   # add your GitHub profile URL to show it in the footer
+github_url: "https://github.com/ld1878"
 
 nav:
   - { title: "Case study", url: "/case-studies/jurospain/" }
