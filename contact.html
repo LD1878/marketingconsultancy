@@ -1,0 +1,64 @@
+---
+layout: default
+title: "Contact and Capabilities"
+description: "What Luke Davies can do for your project: technical SEO, SEO moats, brand and web builds, PPC, ABM, demand generation and sales playbooks. Get in touch for custom work."
+hide_cta: true
+caps:
+  - title: "SEO and SEO moats"
+    items: ["Technical SEO audits and fixes", "Site architecture and schema", "Keyword and page mapping", "Free tools, glossaries and comparison pages"]
+  - title: "Web and brand"
+    items: ["Positioning and messaging", "Brand and visual identity", "Website builds and rebuilds", "WordPress and static sites"]
+  - title: "Paid and ABM"
+    items: ["Google, LinkedIn and Meta ads", "Account-based campaigns", "Landing pages and A/B testing", "Budget and vendor management"]
+  - title: "Content and demand"
+    items: ["Content strategy", "Lead magnets and webinars", "Case studies and feature pages", "Email marketing"]
+  - title: "Sales playbooks"
+    items: ["Outbound strategy and cadences", "SDR and BDR hiring and coaching", "Intent data, including 6sense", "Inbound conversion"]
+  - title: "Tools and setup"
+    items: ["HubSpot", "Salesforce Einstein and Pardot", "Google Analytics", "Reporting and pipeline tracking"]
+---
+<section class="hero hero--page">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Tell me what you need. <mark>I'll scope it.</mark></h1>
+    <p class="lead">Custom work is flexible. Pick one capability or combine several, and I'll reply with a scope and a price.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What I can do</h2>
+    <div class="grid grid--3">
+      {% for c in page.caps %}
+      <article class="card reveal">
+        <h3>{{ c.title }}</h3>
+        <ul class="ticks">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band band--ink" id="form">
+  <div class="wrap two-col">
+    <div>
+      <h2>Start the conversation</h2>
+      <p>Tick what you're interested in and add a few lines about the project. I reply by email.</p>
+      <p>Prefer a fixed-price session? <a href="{{ '/pricing/' | relative_url }}">See pricing</a>.</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="{{ site.linkedin }}" rel="me noopener">LinkedIn ↗</a></p>
+    </div>
+    <form class="form card" action="{{ site.form_endpoint }}" method="POST">
+      <label>Name <input type="text" name="name" autocomplete="name" required></label>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <fieldset class="chips">
+        <legend>I need help with</legend>
+        {% for c in page.caps %}
+        <label class="chip"><input type="checkbox" name="needs" value="{{ c.title }}"><span>{{ c.title }}</span></label>
+        {% endfor %}
+        <label class="chip"><input type="checkbox" name="needs" value="Not sure yet"><span>Not sure yet</span></label>
+      </fieldset>
+      <label>About the project <textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn--primary" type="submit">Send</button>
+    </form>
+  </div>
+</section>
