@@ -1,0 +1,36 @@
+title: Luke Davies
+tagline: Growth marketer and founder building companies on SEO moats
+description: >-
+  Luke Davies is a senior growth marketer and founder in Málaga who builds
+  companies on SEO moats. Consultancy, technical SEO, brand design and sales playbooks.
+url: "https://YOUR-DOMAIN.com"   # no trailing slash
+baseurl: ""                      # "/repo-name" if not using a custom domain or user site
+lang: en
+permalink: pretty
+
+author:
+  name: Luke Davies
+social:
+  name: Luke Davies
+  links:
+    - https://www.linkedin.com/in/luk3davies/
+    - https://ruizdavies.com/
+
+# Site variables
+price: 150
+stripe_link: "https://buy.stripe.com/REPLACE_ME"
+form_endpoint: "https://formspree.io/f/REPLACE_ME"
+email: "lodavies@protonmail.com"
+linkedin: "https://www.linkedin.com/in/luk3davies/"
+github_url: ""                   # add your GitHub profile URL to show it in the footer
+
+nav:
+  - { title: "Case study", url: "/case-studies/jurospain/" }
+  - { title: "Web work", url: "/ruiz-davies/" }
+  - { title: "Clients", url: "/clients/" }
+  - { title: "About", url: "/about/" }
+  - { title: "Pricing", url: "/pricing/" }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
