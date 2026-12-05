@@ -1,0 +1,95 @@
+---
+layout: default
+title: "Pricing: 2-Hour Consultancy Pack or Custom Work"
+description: "Two ways to work with Luke Davies: a 2-hour marketing consultancy pack for €150 with agenda, executionables and plan, or custom SEO, brand and sales work."
+hide_cta: true
+faqs:
+  - q: "What exactly do I get in the Full Pack?"
+    a: "An agenda agreed before the call, a 2-hour video call, the executionables we build or adapt in the session, and a written plan with your practical first steps."
+  - q: "What are executionables?"
+    a: "Working documents you can use the same week: for example a keyword and page map, a messaging outline, an outreach sequence or a technical SEO fix list. Which ones you get depends on your agenda."
+  - q: "How is the agenda set?"
+    a: "After you pay you fill in a short brief. I review it, pick the playbooks that fit and send you a proposed agenda. You can change it before we meet."
+  - q: "When should I choose custom instead?"
+    a: "When you want the work done for you, not a plan to run yourself: a site build, an SEO programme, a brand or a sales playbook. Tell me what you need and I'll scope it."
+  - q: "Can we work in Spanish?"
+    a: "Yes. Calls and documents can be in English or Spanish."
+---
+<section class="hero hero--page">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1>Two ways to <mark>work with me</mark>.</h1>
+    <p class="lead">A fixed-price session if you want a plan to run yourself. Custom work if you want it built for you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap plans">
+    <article class="plan plan--featured" id="full-pack">
+      <span class="tag tag--solid">Fixed price</span>
+      <h2>The Full Pack</h2>
+      <p class="price">€{{ site.price }}</p>
+      <p>A 2-hour consultancy call built on my playbooks. You leave knowing what to do first.</p>
+      <ul class="ticks">
+        <li>Agenda agreed before the call</li>
+        <li>2-hour one-to-one video call</li>
+        <li>Executionables adapted to your project</li>
+        <li>Written plan with practical first steps</li>
+      </ul>
+      <a class="btn btn--primary btn--lg" href="{{ site.stripe_link }}" rel="noopener">Pay and book · €{{ site.price }}</a>
+      <p class="small">Secure payment by Stripe. You choose your slot straight after paying.</p>
+    </article>
+
+    <article class="plan" id="custom">
+      <span class="tag">Flexible</span>
+      <h2>Custom work</h2>
+      <p class="price">Let's talk</p>
+      <p>Scoped to your project. Pick one capability or combine several.</p>
+      <ul class="ticks">
+        <li>Technical SEO and SEO moat builds</li>
+        <li>Brand design and website builds</li>
+        <li>Sales playbooks and team coaching</li>
+        <li>PPC, ABM and demand generation</li>
+      </ul>
+      <a class="btn btn--ghost btn--lg" href="{{ '/contact/' | relative_url }}">Tell me what you need →</a>
+      <p class="small">No fixed package. I reply with a scope and a price.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section band band--ink">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">The Full Pack</p>
+      <h2>How the two hours run</h2>
+      <p>Your agenda is tailored from your brief, but most sessions follow this shape.</p>
+    </div>
+    <ol class="agenda">
+      <li><time>0:00</time><div><h3>Diagnosis</h3><p>Where the project is, what the numbers say, what's blocking it.</p></div></li>
+      <li><time>0:25</time><div><h3>Playbook one</h3><p>The biggest lever first, usually SEO or positioning.</p></div></li>
+      <li><time>1:05</time><div><h3>Playbook two</h3><p>The second lever, often sales process or demand.</p></div></li>
+      <li><time>1:40</time><div><h3>Plan and first steps</h3><p>We order the actions and agree what you do in week one.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    {% for f in page.faqs %}
+    <details class="faq"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"The Full Pack: 2-hour marketing consultancy call",
+ "serviceType":"Marketing consultancy","provider":{"@type":"Person","name":"Luke Davies"},
+ "areaServed":"Worldwide","url":"{{ page.url | absolute_url }}",
+ "offers":{"@type":"Offer","price":"{{ site.price }}","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"{{ page.url | absolute_url }}#full-pack"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{% for f in page.faqs %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]}
+</script>
