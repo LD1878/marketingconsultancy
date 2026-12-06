@@ -1,47 +1,140 @@
 ---
 layout: default
-title: "White-Label Clients and What They Get"
-description: "White-label marketing work by Luke Davies: technical SEO, brand design and sales playbooks delivered under the client's own name."
-# EDIT ME: replace with your real white-label clients (keep them anonymous).
-clients:
-  - { alias: "Client A", sector: "Add sector", gets: ["Technical SEO", "Brand design"] }
-  - { alias: "Client B", sector: "Add sector", gets: ["Sales playbook"] }
-  - { alias: "Client C", sector: "Add sector", gets: ["Technical SEO", "Brand design", "Sales playbook"] }
+title: "White-Label Case Studies: SEO, Brand and Web Builds"
+description: "Three anonymous client case studies by Luke Davies: a UK insulation company, a luxury real estate agency in Spain and a 400-location European climbing network."
+# To add a real percentage, add a line to that case's metrics, for example:
+#   - { n: "+140%", l: "organic clicks in three months" }
+cases:
+  - theme: "orange"
+    sector: "Insulation"
+    where: "United Kingdom · Small business"
+    title: "From zero and spam to qualified leads"
+    metrics:
+      - { n: "0 → 500", l: "search impressions a day" }
+      - { n: "1 month", l: "from launch to that visibility" }
+      - { n: "Spam → leads", l: "enquiries now come from real buyers" }
+    before: "A site with security problems, technical errors left over from earlier work and a brand that didn't fit the product. Enquiries were either nothing or spam."
+    after: "A new brand and a new site built from scratch, with the old errors audited and fixed. The site went from no search visibility to 500 impressions a day within a month, and qualified leads now come through it."
+    did: ["Technical SEO", "Brand redesign", "New web build", "Security fixes", "Error audit"]
+  - theme: "teal"
+    sector: "Luxury real estate"
+    where: "Spain · Boutique agency"
+    title: "Listings that publish themselves, in two languages"
+    metrics:
+      - { n: "100%", l: "of published listings synced automatically" }
+      - { n: "0", l: "double entry between portal and site" }
+      - { n: "+ Dutch", l: "full version for a new buyer market" }
+    before: "Listings lived on a property portal. The agency's own site needed the same properties, which meant entering everything twice and a site that looked like every other agency."
+    after: "The site now pulls in the agency's published portal listings automatically, presents them in the agency's own colours and style, and structures every page for search. A Dutch version opens the door to Dutch buyers."
+    did: ["Technical SEO", "Listing automation", "Brand and design", "Dutch version"]
+  - theme: "plum"
+    sector: "Climbing gyms"
+    where: "HQ in France · 400 locations across Europe"
+    title: "200 websites consolidated into one SEO moat"
+    metrics:
+      - { n: "200 → 1", l: "websites merged into one" }
+      - { n: "99.5%", l: "fewer websites to run" }
+      - { n: "~1M", l: "cut in costs" }
+      - { n: "400", l: "locations kept visible locally" }
+    before: "Around 200 separate websites, run by marketing teams in several countries. Costs were high, the sites were slow to manage, and authority was spread thin across all of them."
+    after: "One site that carries the authority of all of them. Programmatic local pages keep every location visible in its own area, backed by a nine-month content programme and guidance for each country's marketing team. The client had not known it was possible to cut almost a million in costs and end up faster, with less hassle."
+    did: ["SEO moat strategy", "Site consolidation", "Programmatic SEO", "9-month content plan", "Team consultancy"]
 ---
+<style>
+  .case{--c:var(--accent);--on:var(--ink);background:var(--card);border:2px solid var(--ink);
+    border-radius:var(--r);margin-bottom:2.5rem;box-shadow:8px 8px 0 var(--c);overflow:hidden}
+  .case--teal{--c:#0E7C86;--on:#fff}
+  .case--plum{--c:#6B3FA0;--on:#fff}
+  .case-head{background:var(--c);color:var(--on);padding:clamp(1.5rem,4vw,2.5rem);border-bottom:2px solid var(--ink)}
+  .case-head .tag{border-color:currentColor}
+  .case-head h2{margin:.8rem 0 0;max-width:20ch}
+  .case-where{font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin:.7rem 0 0;opacity:.9}
+  .case-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px;
+    background:var(--ink);border-bottom:2px solid var(--ink)}
+  .case-metrics div{background:var(--card);padding:1.25rem clamp(1rem,3vw,1.75rem)}
+  .case-metrics strong{display:block;font-weight:700;font-size:clamp(1.8rem,3.5vw,2.5rem);line-height:1;color:var(--c);white-space:nowrap}
+  .case-metrics span{display:block;font-size:.9rem;line-height:1.3;margin-top:.45rem}
+  .case-body{padding:clamp(1.5rem,4vw,2.5rem)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin-bottom:1.5rem}
+  .ba div{border-top:4px solid var(--ink);padding-top:.9rem}
+  .ba .after{border-color:var(--c)}
+  .ba h3{font-size:1rem;letter-spacing:.14em;margin-bottom:.5em}
+  .ba .after h3{color:var(--c)}
+  .ba p{margin:0}
+  .case-did{display:flex;flex-wrap:wrap;gap:.5rem}
+  .case-did .tag{border-color:var(--c)}
+  .band--sun{background:var(--sun);border-block:2px solid var(--ink)}
+  .how .card{border-top-width:8px}
+  .how .card:nth-child(1){border-top-color:var(--accent)}
+  .how .card:nth-child(2){border-top-color:#0E7C86}
+  .how .card:nth-child(3){border-top-color:#6B3FA0}
+  .versus{margin-top:2rem;background:var(--ink);color:var(--paper);border-radius:var(--r);
+    padding:clamp(1.25rem,3vw,2rem);font-size:clamp(1.15rem,2vw,1.4rem)}
+  .versus strong{color:var(--sun);font-weight:600}
+  @media (max-width:760px){
+    .ba{grid-template-columns:1fr}
+  }
+</style>
+
 <section class="hero hero--page">
   <div class="wrap">
-    <p class="eyebrow">White label</p>
+    <p class="eyebrow">White-label case studies</p>
     <h1>Their name on the work. <mark>My playbooks</mark> behind it.</h1>
-    <p class="lead">Some clients can't be named, because the work goes out under their own brand. Here is what they get from me instead.</p>
+    <p class="lead">These clients can't be named, so here is what matters instead: where they started, what I did and what changed.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <h2>What clients get</h2>
+    {% for c in page.cases %}
+    <article class="case case--{{ c.theme }}">
+      <div class="case-head">
+        <span class="tag">{{ c.sector }}</span>
+        <p class="case-where">{{ c.where }}</p>
+        <h2>{{ c.title }}</h2>
+      </div>
+      <div class="case-metrics">
+        {% for m in c.metrics %}<div><strong>{{ m.n }}</strong><span>{{ m.l }}</span></div>{% endfor %}
+      </div>
+      <div class="case-body">
+        <div class="ba">
+          <div class="before"><h3>Before</h3><p>{{ c.before }}</p></div>
+          <div class="after"><h3>After</h3><p>{{ c.after }}</p></div>
+        </div>
+        <div class="case-did">{% for d in c.did %}<span class="tag">{{ d }}</span>{% endfor %}</div>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="note">Names are withheld by agreement. References are available on request.</p>
+  </div>
+</section>
+
+<section class="section band--sun">
+  <div class="wrap how">
+    <p class="eyebrow" style="color:var(--ink)">How the work gets done</p>
+    <h2>Fast, functional, and advised.</h2>
     <div class="grid grid--3">
-      <article class="card reveal"><span class="num">01</span><h3>Technical SEO work</h3>
-        <ul class="ticks"><li>Site audit and fix list</li><li>Architecture and internal linking</li><li>Speed, indexing and schema</li><li>Keyword and page map</li></ul></article>
-      <article class="card reveal"><span class="num">02</span><h3>Brand design</h3>
-        <ul class="ticks"><li>Positioning and message</li><li>Visual identity and type</li><li>Voice and copy guidelines</li><li>Site and page design</li></ul></article>
-      <article class="card reveal"><span class="num">03</span><h3>Sales playbook</h3>
-        <ul class="ticks"><li>Ideal customer and target list</li><li>Outreach sequences and scripts</li><li>Call structure and objections</li><li>Pipeline stages and follow-up</li></ul></article>
+      <article class="card"><span class="num">01</span><h3>Speed of work</h3>
+        <p>I work with several AI tools at once, deep in the codebase: auditing, refactoring, testing and generating structured pages at scale. Builds that used to take a team months ship far sooner.</p></article>
+      <article class="card"><span class="num" style="color:#0E7C86">02</span><h3>Working code, not just looks</h3>
+        <p>Security fixes, listing automation, programmatic local pages, clean architecture and schema. The parts a visitor never sees are the parts that bring in leads.</p></article>
+      <article class="card"><span class="num" style="color:#6B3FA0">03</span><h3>Consultancy alongside</h3>
+        <p>Every build comes with the thinking behind it: positioning, an SEO roadmap and guidance for whoever runs the site next, from a solo owner to marketing teams in several countries.</p></article>
     </div>
+    <p class="versus">This is the opposite of <strong>vibe coding</strong>, where one prompt produces a pretty site that doesn't function. Mine are engineered to rank, to stay secure and to convert.</p>
   </div>
 </section>
 
 <section class="section band band--ink">
   <div class="wrap">
-    <h2>Current white-label clients</h2>
+    <h2>What white-label clients get</h2>
     <div class="grid grid--3">
-      {% for c in page.clients %}
-      <article class="card reveal">
-        <span class="tag">{{ c.sector }}</span>
-        <h3>{{ c.alias }}</h3>
-        <p>{% for g in c.gets %}<span class="tag tag--solid">{{ g }}</span> {% endfor %}</p>
-      </article>
-      {% endfor %}
+      <article class="card"><span class="num">01</span><h3>Technical SEO work</h3>
+        <ul class="ticks"><li>Site audit and fix list</li><li>Architecture and internal linking</li><li>Speed, security, indexing and schema</li><li>Programmatic and local pages</li></ul></article>
+      <article class="card"><span class="num">02</span><h3>Brand and web design</h3>
+        <ul class="ticks"><li>Positioning and message</li><li>Visual identity and type</li><li>New site builds and rebuilds</li><li>Multilingual versions</li></ul></article>
+      <article class="card"><span class="num">03</span><h3>Sales playbook</h3>
+        <ul class="ticks"><li>Ideal customer and target list</li><li>Outreach sequences and scripts</li><li>Call structure and objections</li><li>Pipeline stages and follow-up</li></ul></article>
     </div>
-    <p class="note">Names are withheld by agreement. References are available on request.</p>
   </div>
 </section>
